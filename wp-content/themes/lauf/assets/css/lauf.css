@@ -1,0 +1,239 @@
+/* LAUF · stijl "Podium" — vormgeving voor de blokken.
+   Kleuren en letters komen uit theme.json (var(--wp--preset--...)). */
+
+:root {
+	--paper: var(--wp--preset--color--paper);
+	--paper-2: var(--wp--preset--color--paper-2);
+	--ink: var(--wp--preset--color--ink);
+	--ink-2: var(--wp--preset--color--ink-2);
+	--line: var(--wp--preset--color--line);
+	--mustard: var(--wp--preset--color--mustard);
+	--spot: var(--wp--preset--color--spot);
+	--petrol: var(--wp--preset--color--petrol);
+	--stage: var(--wp--preset--color--stage);
+	--serif: var(--wp--preset--font-family--serif);
+	--head: var(--wp--preset--font-family--heading);
+}
+
+body { -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.wp-site-blocks > * + * { margin-block-start: 0; }
+main.wp-block-post-content > * + * { margin-block-start: 0; }
+img { max-width: 100%; height: auto; }
+
+/* Schuine sierletter: alles wat in een kop cursief staat */
+h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+
+/* ---------- Knoppen ---------- */
+.wp-block-button__link { transition: transform .15s, background .15s; }
+.wp-block-button__link:hover { transform: translateY(-1px); }
+.wp-block-button.is-style-outline > .wp-block-button__link { background: transparent; color: currentColor; border: 1.5px solid currentColor; padding: 14px 25px; }
+.wp-block-button.lauf-btn-dark > .wp-block-button__link { background: var(--ink); color: #fff; }
+
+/* ---------- Header (donker) ---------- */
+.lauf-header { background: var(--stage); color: #f4efe6; position: relative; z-index: 20; }
+.lauf-header__bar { min-height: 84px; }
+.lauf-logo { margin: 0; font: 800 22px/1 var(--head); letter-spacing: .06em; white-space: nowrap; }
+.lauf-logo a { text-decoration: none; color: inherit; }
+.lauf-logo span { font: 400 14px var(--wp--preset--font-family--body); letter-spacing: 0; color: #a9a091; margin-left: 10px; }
+.lauf-header__right { gap: 26px; }
+.lauf-nav { font-size: 15px; gap: 26px; }
+.lauf-nav a { text-decoration: none; color: #ddd5c7; }
+.lauf-nav a:hover, .lauf-nav .current-menu-item a { color: var(--spot); }
+.lauf-header__cta .wp-block-button__link { padding: 11px 20px; font-size: 15px; }
+.lauf-nav .wp-block-navigation__responsive-container.is-menu-open { background: var(--stage); color: #fff; padding: 32px; }
+.lauf-nav .wp-block-navigation__responsive-container.is-menu-open a { color: #fff; font-size: 22px; }
+@media (max-width: 600px) { .lauf-logo span { display: none; } }
+
+/* ---------- Hero (donker podium met spotlicht) ---------- */
+.lauf-hero { background: var(--stage); color: #f4efe6; position: relative; overflow: hidden; padding-top: 56px; }
+.lauf-hero::before { content: ""; position: absolute; width: 900px; height: 900px; right: -200px; top: -320px; background: radial-gradient(circle, rgba(242,193,78,.26), transparent 60%); pointer-events: none; }
+.lauf-hero > * { position: relative; }
+.lauf-hero h1 { color: #fff; }
+.lauf-hero h1 em { color: var(--spot); display: block; font-size: .92em; margin-top: 6px; }
+.lauf-hero .lauf-lead { color: #cfc7b8; }
+.lauf-hero .lauf-kicker { color: var(--spot); }
+.lauf-hero__cols { gap: 56px; align-items: end; }
+.lauf-hero__cols > .wp-block-column:first-child { align-self: center; padding-bottom: 88px; }
+.lauf-spot { margin: 0; position: relative; }
+.lauf-spot img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 20%; border-radius: 220px 220px 0 0; display: block; }
+.lauf-spot::after { content: ""; position: absolute; inset: 0; border-radius: 220px 220px 0 0; box-shadow: inset 0 -120px 120px -60px rgba(23,20,31,.65); pointer-events: none; }
+.lauf-hero.is-compact { padding-bottom: 80px; }
+.lauf-hero.is-compact h1 { font-size: clamp(40px, 5.4vw, 72px); max-width: 15ch; }
+.lauf-hero.is-compact .lauf-lead { max-width: 680px; }
+.lauf-hero__inner > * + * { margin-top: 20px; }
+.lauf-lead { font-size: var(--wp--preset--font-size--large); line-height: 1.55; }
+@media (max-width: 781px) {
+	.lauf-hero__cols > .wp-block-column:first-child { padding-bottom: 0; }
+	.lauf-spot { max-width: 380px; }
+}
+
+/* ---------- Band met thema's ---------- */
+.lauf-strip { background: var(--spot); color: var(--ink); padding-top: 16px; padding-bottom: 16px; }
+.lauf-strip p { font: 700 18px/1.4 var(--head); margin: 0; text-align: center; word-spacing: .2em; }
+
+/* ---------- Secties ---------- */
+.lauf-section { padding-top: var(--wp--preset--spacing--80); padding-bottom: var(--wp--preset--spacing--80); }
+.lauf-section.is-tight-top { padding-top: 0; }
+.lauf-section.is-tinted { background: var(--paper-2); }
+.lauf-kicker { font: 600 13px/1 var(--wp--preset--font-family--body); letter-spacing: .1em; text-transform: uppercase; color: var(--petrol); margin-bottom: 14px !important; }
+.lauf-muted { color: var(--ink-2); }
+.lauf-section h2 em { color: var(--petrol); }
+
+/* Herkenning: zinnen als kaartjes met aanhalingsteken */
+.lauf-quotelist { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.lauf-quotelist li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px 18px 56px; position: relative; font-weight: 500; }
+.lauf-quotelist li::before { content: "\201C"; position: absolute; left: 20px; top: 4px; font: 400 44px var(--serif); color: var(--mustard); }
+.lauf-two { gap: 64px; }
+
+/* Drie diensten in één omlijnd blok */
+.lauf-svc { gap: 0 !important; border: 1.5px solid var(--ink); border-radius: 24px; overflow: hidden; margin-top: 44px; }
+.lauf-svc > .wp-block-column { padding: 40px 34px; display: flex; flex-direction: column; gap: 12px; transition: background .2s; }
+.lauf-svc > .wp-block-column + .wp-block-column { border-left: 1.5px solid var(--ink); }
+.lauf-svc > .wp-block-column:hover { background: var(--paper-2); }
+.lauf-svc h3 a { text-decoration: none; }
+.lauf-svc p { margin: 0; color: var(--ink-2); }
+.lauf-svc .lauf-more { margin-top: auto; padding-top: 12px; color: var(--ink); }
+.lauf-num { font: italic 400 56px/1 var(--serif) !important; color: var(--mustard); margin: 0; }
+.lauf-more a { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--mustard); }
+@media (max-width: 781px) {
+	.lauf-svc > .wp-block-column + .wp-block-column { border-left: 0; border-top: 1.5px solid var(--ink); }
+}
+
+/* Donker podiumblok */
+.lauf-stage { background: var(--stage); color: #f4efe6; position: relative; overflow: hidden; }
+.lauf-stage::before { content: ""; position: absolute; width: 700px; height: 700px; left: -200px; top: -200px; background: radial-gradient(circle, rgba(242,193,78,.18), transparent 60%); pointer-events: none; }
+.lauf-stage > * { position: relative; }
+.lauf-stage h2, .lauf-stage h3 { color: #fff; }
+.lauf-stage h2 em { color: var(--spot); }
+.lauf-stage .lauf-kicker { color: var(--spot); }
+.lauf-stage p, .lauf-stage li { color: #cfc7b8; }
+.lauf-stage .wp-block-image img { border-radius: 8px; aspect-ratio: 4/5; object-fit: cover; box-shadow: 0 0 0 1px rgba(242,193,78,.3), 0 40px 90px -30px rgba(242,193,78,.45); }
+.lauf-four { gap: 22px 30px; margin-top: 30px; flex-wrap: wrap !important; }
+.lauf-four > .wp-block-column { flex-basis: calc(50% - 15px) !important; flex-grow: 0; }
+.lauf-four h3 { font-size: 19px; margin-bottom: 6px; }
+.lauf-four p { font-size: 15.5px; margin: 0; }
+@media (max-width: 781px) { .lauf-four > .wp-block-column { flex-basis: 100% !important; } }
+
+/* Foto's met ronde hoeken */
+.lauf-photo img { border-radius: 24px; aspect-ratio: 4/5; object-fit: cover; object-position: center 25%; width: 100%; }
+.lauf-photo.is-square img { aspect-ratio: 1; }
+.lauf-photo.is-wide img { aspect-ratio: 3/2; }
+
+/* Grote citaten */
+.lauf-bigq { border: 0 !important; padding: 0 !important; margin: 0; }
+.lauf-bigq p { font: italic 400 clamp(24px, 3vw, 38px)/1.28 var(--serif); margin-bottom: 16px; }
+.lauf-bigq cite { font: 500 14px var(--wp--preset--font-family--body); color: var(--ink-2); font-style: normal; }
+.lauf-quotes { gap: 48px; }
+.lauf-quotes.is-grid { flex-wrap: wrap !important; }
+.lauf-quotes.is-grid > .wp-block-column { flex-basis: calc(50% - 24px) !important; flex-grow: 0; }
+.lauf-quotes.is-grid .lauf-bigq p { font-size: clamp(21px, 2.2vw, 27px); }
+@media (max-width: 781px) { .lauf-quotes.is-grid > .wp-block-column { flex-basis: 100% !important; } }
+
+/* Klantnamen */
+.lauf-clients { font: 700 18px/1.9 var(--head); color: var(--ink-2); word-spacing: .15em; margin-top: 48px; padding-top: 30px; border-top: 1px solid var(--line); }
+
+/* Uitnodiging (petrol blok) */
+.lauf-cta { background: var(--petrol); color: #fff; border-radius: 32px; padding: 72px 64px !important; }
+.lauf-cta h2 { color: #fff; }
+.lauf-cta h2 em { color: var(--spot); }
+.lauf-cta p { color: #cfe0e4; }
+.lauf-cta a { color: #fff; }
+.lauf-cta .wp-block-button__link { color: var(--ink); }
+.lauf-cta__cols { align-items: center; gap: 40px; }
+@media (max-width: 781px) { .lauf-cta { padding: 44px 28px !important; } }
+
+/* Onderwerpen als lijst met stippen in twee kolommen */
+.lauf-topics { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 40px; }
+.lauf-topics li { break-inside: avoid; padding: 12px 0 12px 22px; border-bottom: 1px solid var(--line); position: relative; }
+.lauf-topics li::before { content: ""; position: absolute; left: 0; top: 21px; width: 9px; height: 9px; border-radius: 50%; background: var(--mustard); }
+.lauf-stage .lauf-topics li { border-color: rgba(255,255,255,.12); }
+@media (max-width: 781px) { .lauf-topics { columns: 1; } }
+
+/* Stappen */
+.lauf-steps { gap: 24px; margin-top: 36px; }
+.lauf-steps > .wp-block-column { border-top: 3px solid var(--ink); padding-top: 20px; }
+.lauf-steps .lauf-num { font-size: 44px !important; margin-bottom: 10px; }
+.lauf-steps h3 { font-size: 22px; margin-bottom: 8px; }
+.lauf-steps p { color: var(--ink-2); margin: 0; }
+
+/* Veelgestelde vragen */
+.lauf-faq { border-top: 1px solid var(--line); padding: 4px 0; }
+.lauf-faq:last-of-type { border-bottom: 1px solid var(--line); }
+.lauf-faq summary { cursor: pointer; font: 700 20px/1.3 var(--head); padding: 18px 36px 18px 0; list-style: none; position: relative; }
+.lauf-faq summary::-webkit-details-marker { display: none; }
+.lauf-faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font: 400 28px var(--head); color: var(--petrol); }
+.lauf-faq[open] summary::after { content: "–"; }
+.lauf-faq p { color: var(--ink-2); margin: 0 0 18px; max-width: 720px; }
+
+/* Snelknoppen naar trainingsthema's */
+.lauf-jump { margin-top: 26px; gap: 10px; }
+.lauf-jump .wp-block-button__link { padding: 10px 18px; font-size: 15px; }
+
+/* Themakaarten (trainingen) */
+.lauf-cards { gap: 18px; flex-wrap: wrap !important; margin-top: 36px; }
+.lauf-cards > .wp-block-column { flex-basis: calc(50% - 9px) !important; flex-grow: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 10px; }
+.lauf-cards h3 a { text-decoration: none; }
+.lauf-cards p { margin: 0; color: var(--ink-2); }
+.lauf-cards .lauf-more { margin-top: auto; padding-top: 10px; }
+@media (max-width: 781px) { .lauf-cards > .wp-block-column { flex-basis: 100% !important; } }
+
+/* Feitenlijst */
+.lauf-facts { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.lauf-facts li { background: var(--paper-2); border-radius: 99px; padding: 8px 16px; font-size: 15px; font-weight: 500; }
+
+/* Lopende tekst (privacy e.d.) */
+.lauf-prose h2 { font-size: 28px; margin-top: 44px; }
+.lauf-prose p, .lauf-prose li { color: var(--ink-2); }
+
+/* Contactformulier */
+.lauf-form { display: grid; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 34px; }
+.lauf-form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+.lauf-form input, .lauf-form textarea, .lauf-form select { font: inherit; font-weight: 400; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); }
+.lauf-form input:focus, .lauf-form textarea:focus, .lauf-form select:focus { outline: none; border-color: var(--petrol); }
+.lauf-form textarea { min-height: 140px; }
+.lauf-form .check { display: flex; gap: 10px; align-items: center; font-weight: 400; }
+.lauf-form button { justify-self: start; font: 600 16px var(--wp--preset--font-family--body); background: var(--ink); color: #fff; border: 0; border-radius: 99px; padding: 15px 26px; cursor: pointer; }
+.lauf-form .lauf-form__note { font-size: 13px; color: var(--ink-2); margin: 0; }
+
+/* Footer */
+.lauf-footer { border-top: 1px solid var(--line); padding-top: 56px; padding-bottom: 40px; font-size: 15px; color: var(--ink-2); }
+.lauf-footer a { text-decoration: none; }
+.lauf-footer a:hover { color: var(--ink); }
+.lauf-footer .lauf-logo { color: var(--ink); margin-bottom: 12px; }
+.lauf-footer .lauf-logo span { color: var(--ink-2); }
+.lauf-footer__title { font-weight: 600; color: var(--ink); margin-bottom: 6px !important; }
+.lauf-footer__legal { font-size: 13px; margin-top: 36px !important; padding-top: 20px; border-top: 1px solid var(--line); }
+.lauf-topics.is-single { columns: 1; }
+.lauf-stage .lauf-quotelist li { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #f4efe6; }
+.lauf-stage .lauf-quotelist li strong { color: var(--spot); }
+
+/* Artikelen */
+.lauf-hero .wp-block-post-date { color: #cfc7b8; }
+.lauf-hero .lauf-kicker a { color: inherit; text-decoration: none; }
+.lauf-article h2 { font-size: 30px; margin-top: 44px; }
+.lauf-article p, .lauf-article li { font-size: 18px; }
+.lauf-article table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+.lauf-article th, .lauf-article td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.lauf-article thead th { border-bottom: 2px solid var(--ink); }
+.lauf-post-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 32px; height: 100%; }
+.lauf-post-card .wp-block-post-title a { text-decoration: none; }
+.lauf-post-card .wp-block-post-excerpt__more-link { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--mustard); }
+
+/* Contactformulier (WPForms) in LAUF-stijl */
+.lauf-formwrap { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 34px; }
+.lauf-formwrap .wpforms-container {
+	--wpforms-field-border-radius: 12px;
+	--wpforms-field-border-color: var(--line);
+	--wpforms-field-background-color: var(--paper);
+	--wpforms-field-text-color: var(--ink);
+	--wpforms-label-color: var(--ink);
+	--wpforms-label-sublabel-color: var(--ink-2);
+	--wpforms-button-border-radius: 99px;
+	--wpforms-button-background-color: var(--ink);
+	--wpforms-button-text-color: #ffffff;
+	--wpforms-page-break-color: var(--petrol);
+	margin: 0 !important;
+}
+.lauf-formwrap .wpforms-container .wpforms-field-label { font-weight: 600; }
+.lauf-formwrap .wpforms-container input:focus, .lauf-formwrap .wpforms-container textarea:focus, .lauf-formwrap .wpforms-container select:focus { border-color: var(--petrol) !important; box-shadow: none !important; }
+.lauf-formwrap .wpforms-container button[type=submit] { font-family: var(--wp--preset--font-family--body) !important; font-weight: 600 !important; padding: 0 26px !important; }
