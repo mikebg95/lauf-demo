@@ -171,7 +171,7 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 
 /* Themakaarten (trainingen) */
 .lauf-cards { gap: 18px; flex-wrap: wrap !important; margin-top: 36px; }
-.lauf-cards > .wp-block-column { flex-basis: calc(50% - 9px) !important; flex-grow: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 10px; }
+.lauf-cards > .wp-block-column { box-sizing: border-box; flex-basis: calc(50% - 9px) !important; flex-grow: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 10px; }
 .lauf-cards h3 a { text-decoration: none; }
 .lauf-cards p { margin: 0; color: var(--ink-2); }
 .lauf-cards .lauf-more { margin-top: auto; padding-top: 10px; }
@@ -237,3 +237,24 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 .lauf-formwrap .wpforms-container .wpforms-field-label { font-weight: 600; }
 .lauf-formwrap .wpforms-container input:focus, .lauf-formwrap .wpforms-container textarea:focus, .lauf-formwrap .wpforms-container select:focus { border-color: var(--petrol) !important; box-shadow: none !important; }
 .lauf-formwrap .wpforms-container button[type=submit] { font-family: var(--wp--preset--font-family--body) !important; font-weight: 600 !important; padding: 0 26px !important; }
+
+/* ---------- LAUF-poppetjes (SVG met animatie, op een gekleurd tegeltje) ---------- */
+.lauf-pop { margin: 0 !important; }
+.lauf-pop img { display: block; width: 100%; height: auto; border-radius: 22px; }
+.lauf-pop.is-paper2 img { background: var(--wp--preset--color--paper-2); }
+.lauf-pop.is-stage img { background: var(--wp--preset--color--stage); }
+.lauf-pop.is-petrol img { background: var(--wp--preset--color--petrol); }
+.lauf-pop.is-mustard img { background: var(--wp--preset--color--mustard); }
+.lauf-pop.is-sand img { background: #f6e2ad; }
+.lauf-svc .lauf-pop { width: 112px; margin-bottom: 8px !important; }
+.lauf-svc .lauf-pop img { border-radius: 18px; }
+.lauf-cards .lauf-pop { width: 120px; margin-bottom: 6px !important; }
+.lauf-cards .lauf-pop img { border-radius: 18px; }
+.lauf-cta .lauf-pop { max-width: 170px; }
+.lauf-hero.is-pop .lauf-pop { max-width: 340px; margin-left: auto !important; }
+.lauf-hero.is-pop .lauf-pop.is-stage img { box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+.lauf-hero.is-pop .lauf-hero__cols { align-items: center; }
+@media (max-width: 781px) {
+	.lauf-hero.is-pop .lauf-pop { max-width: 220px; margin: 8px 0 0 !important; }
+	.lauf-cta .lauf-pop { max-width: 120px; }
+}
