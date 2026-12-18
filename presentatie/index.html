@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>De nieuwe website van LAUF</title>
+<style>
+html,body{margin:0;height:100%;background:#0e0c12;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .35s}
+#stage>section.on{opacity:1;pointer-events:auto;z-index:1}
+#nav{background:rgba(23,20,31,.55);padding:6px 10px;border-radius:999px;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;font:14px Inter,Arial,sans-serif;color:#cfc7b8;z-index:9}
+#nav button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
+#nav button:hover{background:#f2c14e;color:#1b1a17}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Inter:wght@400;600&family=Fraunces:ital,wght@1,400&display=swap" rel="stylesheet"><style>section { padding: 128px; box-sizing: border-box; font-family: 'Inter', Arial, sans-serif; color: #1b1a17; background: #faf7f0; }
+section.dark { background: #17141f; color: #faf7f0; }
+section.tint { background: #f1ebdf; }
+section.accent { background: #f2c14e; }
+
+h1 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-weight: 800; font-size: 112px; line-height: 1.0; letter-spacing: -0.03em; margin: 0; }
+h2 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-weight: 800; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 48px; }
+h3 { font-family: 'Bricolage Grotesque', Arial, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; margin: 0 0 12px; }
+p { font-size: 30px; line-height: 1.45; margin: 0; }
+.serif { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.dark .serif { color: #f2c14e; }
+.eyebrow { font-family: 'Inter', Arial, sans-serif; font-weight: 600; font-size: 24px; line-height: 1; letter-spacing: 0.14em; text-transform: uppercase; color: #1f4e5a; margin: 0 0 28px; }
+.dark .eyebrow { color: #f2c14e; }
+.accent .eyebrow { color: #1b1a17; }
+.muted { color: #4a4740; }
+.dark .muted { color: #cfc7b8; }
+
+/* kaarten */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.cards.four { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.card { background: #fffdf8; border: 2px solid #e2dccf; border-radius: 28px; padding: 40px; box-sizing: border-box; }
+.card .txt { font-size: 26px; line-height: 1.4; color: #4a4740; }
+.card .num { font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 44px; line-height: 1; color: #c48f12; margin: 0 0 18px; }
+.dark .card { background: #221e2b; border-color: #34303d; }
+.dark .card .txt { color: #cfc7b8; }
+
+/* lijsten met gele stip */
+.dots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
+.dots li { font-size: 32px; line-height: 1.4; padding-left: 40px; position: relative; }
+.dots li::before { content: ""; position: absolute; left: 0; top: 17px; width: 14px; height: 14px; border-radius: 50%; background: #e8b23a; }
+.dark .dots li { color: #ece6da; }
+
+/* schermafbeeldingen */
+.shot { border-radius: 20px; object-fit: contain; box-shadow: 0 24px 60px rgba(0,0,0,.28); background: #17141f; }
+
+/* poppetjes-tegels */
+.tile { border-radius: 24px; display: block; }
+.t-stage { background: #17141f; }
+.t-paper { background: #f1ebdf; }
+.t-petrol { background: #1f4e5a; }
+.t-mustard { background: #e8b23a; box-shadow: inset 0 0 0 3px rgba(27,26,23,.18); }
+.t-sand { background: #f6e2ad; }
+
+/* beweging bij binnenkomst */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+.d1 { animation-delay: .08s; } .d2 { animation-delay: .16s; } .d3 { animation-delay: .24s; }
+.d4 { animation-delay: .32s; } .d5 { animation-delay: .40s; } .d6 { animation-delay: .48s; } .d7 { animation-delay: .56s; }
+ .rise{animation:none!important}</style>
+</head><body><div id="stage"><section id="cover" class="dark" data-transition="fade" style="display:flex; flex-direction:column; justify-content:center;">
+<div style="position:absolute; left:1100px; top:-240px; width:1100px; height:1100px; border-radius:50%; background:radial-gradient(circle, rgba(242,193,78,.24), rgba(242,193,78,0) 62%);" data-alt="decorative"></div>
+<p class="eyebrow rise">Voor Machteld Wentzel · december 2026</p>
+<h1 class="rise d1" style="width:1000px;">De nieuwe website van LAUF</h1>
+<p class="serif rise d2" style="font-size:56px; line-height:1.2; margin-top:36px; width:1000px;">Meer ruimte voor jezelf. Meer verbinding met elkaar.</p>
+<p class="muted rise d3" style="margin-top:48px; font-size:28px; width:1000px;">Klik met de pijltjes door de slides. Zo zie je hoe de nieuwe site eruitziet, en waarom hij zo geworden is.</p>
+<p class="muted rise d3" style="margin-top:20px; font-size:24px;">Michael · ontwerp en bouw</p>
+<div style="position:absolute; left:1240px; top:300px; width:552px; display:grid; grid-template-columns:repeat(2, 264px); gap:24px;">
+<img class="tile t-paper rise d3" src="img/teamcoaching.svg" alt="Poppetje: een team met vinkjes en één uitroepteken" style="width:264px; height:264px;">
+<img class="tile t-petrol rise d4" src="img/coaching.svg" alt="Poppetje: twee poppetjes in gesprek" style="width:264px; height:264px;">
+<img class="tile t-mustard rise d5" src="img/persoonlijke-ontwikkeling.svg" alt="Poppetje: vrijheidsbeeld met fakkel" style="width:264px; height:264px;">
+<img class="tile t-sand rise d6" src="img/contact.svg" alt="Poppetje: zwaait met een LAUF-bordje" style="width:264px; height:264px;">
+</div>
+</section>
+<section id="stappen" class="light">
+<p class="eyebrow">Wat je gaat zien</p>
+<h2>In vier stappen</h2>
+<div class="cards four" style="margin-top:40px;">
+<div class="card rise d1"><p class="num">01</p><h3>De oude site</h3><p class="txt">Wat werkte er goed, en wat minder?</p></div>
+<div class="card rise d2"><p class="num">02</p><h3>Jouw keuzes</h3><p class="txt">Wat jij wilde, en wat we daarvan hebben overgenomen.</p></div>
+<div class="card rise d3"><p class="num">03</p><h3>Mijn keuzes</h3><p class="txt">Wat ik als ontwerper en bouwer heb besloten, en waarom.</p></div>
+<div class="card rise d4"><p class="num">04</p><h3>De nieuwe site</h3><p class="txt">Hoe hij eruitziet, wat erin zit en wat er nog nodig is.</p></div>
+</div>
+</section>
+<section id="oud-goed" class="tint">
+<p class="eyebrow">Stap 1 · De oude site</p>
+<h2>Wat goed werkte</h2>
+<p class="muted" style="font-size:28px; width:1500px; margin:-28px 0 44px;">De basis was sterk. Dit hebben we allemaal meegenomen naar de nieuwe site.</p>
+<div style="display:flex; gap:64px; align-items:flex-start;">
+<img class="shot rise d1" src="img/oud-home.png" alt="De oude homepage van lauftraining.nl, met de poppetjes in gekleurde vlakken" style="width:860px; height:538px; background:#ece5cf;">
+<ul class="dots" style="width:740px;">
+<li class="rise d2"><b>Sterke inhoud.</b> Inzicht · Lef · Actie, en leren door te doen.</li>
+<li class="rise d3"><b>Sterke klanten.</b> Vodafone Ziggo, ING, KLM, de Belastingdienst en meer.</li>
+<li class="rise d4"><b>Jij.</b> Trainer én trainingsactrice. Dat heeft bijna niemand.</li>
+<li class="rise d5"><b>Warme reacties.</b> “Energiek”, “pittig en kundig”.</li>
+<li class="rise d6"><b>De poppetjes.</b> Herkenbaar en eigen.</li>
+</ul>
+</div>
+</section>
+<section id="oud-minder" class="light">
+<p class="eyebrow">Stap 1 · De oude site</p>
+<h2>Wat minder goed werkte</h2>
+<p class="muted" style="font-size:28px; width:1500px; margin:-28px 0 44px;">Dit ligt niet aan jou als trainer: de site was gewoon tien jaar oud.</p>
+<div class="cards">
+<div class="card rise d1"><h3>Verouderd</h3><p class="txt">Trainingsdata uit 2016 en 2017, een lege nieuwspagina, Skype.</p></div>
+<div class="card rise d2"><h3>Dubbel</h3><p class="txt">Sommige onderwerpen stonden er twee of drie keer op.</p></div>
+<div class="card rise d3"><h3>Wisselende tekst</h3><p class="txt">Typfouten, en het wisselde tussen u en je, en tussen ik en we.</p></div>
+<div class="card rise d4"><h3>Veel vakjargon</h3><p class="txt">Lange lijsten met modellen, weinig over wat het oplevert.</p></div>
+<div class="card rise d5"><h3>Geen eerste stap</h3><p class="txt">Hoe werkt het, en hoe begin je? Dat stond er niet duidelijk.</p></div>
+<div class="card rise d6"><h3>Slecht vindbaar</h3><p class="txt">Google kreeg geen beschrijving van de pagina’s.</p></div>
+</div>
+</section>
+<section id="jouw-keuzes" class="dark">
+<p class="eyebrow">Stap 2</p>
+<h2>Jouw keuzes</h2>
+<p class="muted" style="font-size:28px; width:1500px; margin:-28px 0 44px;">Dit komt uit jouw antwoorden, en zit allemaal in de nieuwe site.</p>
+<div style="display:flex; gap:80px;">
+<ul class="dots" style="width:792px;">
+<li class="rise d1">Teamcoaching krijgt de focus, maar het aanbod blijft breed.</li>
+<li class="rise d2">Jouw opbouw: zeven pagina’s.</li>
+<li class="rise d3">Vier trainingsthema’s: leiderschap, communicatie, samenwerking en persoonlijke ontwikkeling.</li>
+<li class="rise d4">Jouw kop: <span class="serif" style="color:#f2c14e;">“Meer ruimte voor jezelf. Meer verbinding met elkaar.”</span></li>
+<li class="rise d5">Via de site vooral incompany trainingen.</li>
+</ul>
+<ul class="dots" style="width:792px;">
+<li class="rise d2">Geen prijzen op de site.</li>
+<li class="rise d3">LAUF en Life Changing Events blijven los van elkaar.</li>
+<li class="rise d4">De site spreekt als “ik”: jij werkt alleen, met een netwerk van acteurs en trainers.</li>
+<li class="rise d5">Reacties van deelnemers zonder naam.</li>
+<li class="rise d6">De poppetjes blijven.</li>
+</ul>
+</div>
+</section>
+<section id="mijn-keuzes" class="light">
+<p class="eyebrow">Stap 3</p>
+<h2>Mijn keuzes</h2>
+<p class="muted" style="font-size:28px; width:1500px; margin:-28px 0 44px;">Waar jouw wensen ruimte lieten, heb ik gekozen voor wat de site sterker en beter vindbaar maakt.</p>
+<div class="cards">
+<div class="card rise d1"><h3>Een podium als stijl</h3><p class="txt">Donker, met geel spotlicht. Het past bij jou: de trainer is ook de tegenspeler.</p></div>
+<div class="card rise d2"><h3>Elk thema een eigen pagina</h3><p class="txt">Zo vinden mensen je beter in Google, bijvoorbeeld op “communicatietraining incompany”.</p></div>
+<div class="card rise d3"><h3>Jouw teksten, korter</h3><p class="txt">Jouw inhoud en stellingen, in kortere en concretere zinnen.</p></div>
+<div class="card rise d4"><h3>Presenteren en stem</h3><p class="txt">Hoort nu bij Communicatie. Zo blijft je stem zichtbaar.</p></div>
+<div class="card rise d5"><h3>Geen sector kiezen</h3><p class="txt">Wel voorbeelden uit de zorg, gemeentes en de rechtspraak.</p></div>
+<div class="card rise d6"><h3>Gebouwd in WordPress</h3><p class="txt">Zodat jij straks alles zelf kunt aanpassen.</p></div>
+</div>
+</section>
+<section id="nieuw-site" class="dark">
+<p class="eyebrow">Stap 4</p>
+<h2>De nieuwe site</h2>
+<p class="muted" style="font-size:28px; width:1500px; margin:-28px 0 44px;">Bovenaan jouw zin en jouw portret, en meteen daaronder de poppetjes. Links op de computer, rechts op de telefoon.</p>
+<div style="display:flex; gap:48px; align-items:flex-start;">
+<img class="shot rise d1" src="img/nieuw-home.png" alt="De nieuwe homepage op de computer: donkere kop met de tekst Meer ruimte voor jezelf, Meer verbinding met elkaar, het portret van Machteld en de gele balk met poppetjes" style="width:1100px; height:610px;">
+<img class="shot rise d2" src="img/nieuw-mobiel.png" alt="De nieuwe homepage op een telefoon" style="width:282px; height:610px;">
+</div>
+</section>
+<section id="opbouw" class="light">
+<p class="eyebrow">Stap 4 · De nieuwe site</p>
+<h2>Wat er op de site staat</h2>
+<p class="muted" style="font-size:28px; width:1500px; margin:-28px 0 44px;">Jouw opbouw van zeven pagina’s, plus een plek voor artikelen.</p>
+<div class="cards four">
+<div class="card rise d1"><h3>Home</h3><p class="txt">Wie je bent en wat je doet, in één oogopslag.</p></div>
+<div class="card rise d2"><h3>Teamcoaching</h3><p class="txt">Voor teams die beter willen samenwerken.</p></div>
+<div class="card rise d3"><h3>Trainingen</h3><p class="txt">Vier thema’s, elk met een eigen pagina.</p></div>
+<div class="card rise d4"><h3>Individuele coaching</h3><p class="txt">Voor medewerkers en leidinggevenden.</p></div>
+<div class="card rise d4"><h3>Over mij</h3><p class="txt">Jouw verhaal en je achtergrond.</p></div>
+<div class="card rise d5"><h3>Ervaringen</h3><p class="txt">Klanten, voorbeelden uit de praktijk en reacties.</p></div>
+<div class="card rise d6"><h3>Contact</h3><p class="txt">Een formulier om kennis te maken.</p></div>
+<div class="card rise d7"><h3>Artikelen</h3><p class="txt">Korte stukken die je zelf kunt schrijven.</p></div>
+</div>
+</section>
+<section id="poppetjes" class="accent">
+<p class="eyebrow">Stap 4 · De nieuwe site</p>
+<h2 style="margin-bottom:20px;">De poppetjes, in een nieuw jasje</h2>
+<p style="width:1300px; color:#2b2618;">Hetzelfde idee als op de oude site. Strakker getekend, in de nieuwe kleuren, en ze bewegen. Je kunt erop klikken. Ze staan bovenaan de homepage en bij elk thema.</p>
+<div style="display:flex; gap:24px; margin-top:72px;">
+<div class="rise d1" style="width:200px;"><img class="tile t-paper" src="img/teamcoaching.svg" alt="Poppetje: een team met vinkjes en één uitroepteken" style="width:200px; height:200px;"><p style="font-size:24px; font-weight:600; margin-top:14px;">Teamcoaching</p></div>
+<div class="rise d2" style="width:200px;"><img class="tile t-stage" src="img/samenwerking.svg" alt="Poppetje: vier poppetjes hand in hand met een lampje" style="width:200px; height:200px;"><p style="font-size:24px; font-weight:600; margin-top:14px;">Samenwerking</p></div>
+<div class="rise d3" style="width:200px;"><img class="tile t-paper" src="img/communicatie.svg" alt="Poppetje: twee hoofden, een warboel en een spiraal" style="width:200px; height:200px;"><p style="font-size:24px; font-weight:600; margin-top:14px;">Communicatie</p></div>
+<div class="rise d4" style="width:200px;"><img class="tile t-stage" src="img/leiderschap.svg" alt="Poppetje: met een cape, wijst de richting aan" style="width:200px; height:200px;"><p style="font-size:24px; font-weight:600; margin-top:14px;">Leiderschap</p></div>
+<div class="rise d5" style="width:200px;"><img class="tile t-mustard" src="img/persoonlijke-ontwikkeling.svg" alt="Poppetje: vrijheidsbeeld met fakkel" style="width:200px; height:200px;"><p style="font-size:24px; font-weight:600; margin-top:14px;">Persoonlijke ontwikkeling</p></div>
+<div class="rise d6" style="width:200px;"><img class="tile t-petrol" src="img/coaching.svg" alt="Poppetje: twee poppetjes in gesprek" style="width:200px; height:200px;"><p style="font-size:24px; font-weight:600; margin-top:14px;">Coaching</p></div>
+<div class="rise d7" style="width:200px;"><img class="tile t-sand" src="img/contact.svg" alt="Poppetje: zwaait met een LAUF-bordje" style="width:200px; height:200px;"><p style="font-size:24px; font-weight:600; margin-top:14px;">Kennismaken</p></div>
+</div>
+</section>
+<section id="erin" class="tint">
+<p class="eyebrow">Stap 4 · De nieuwe site</p>
+<h2>Wat er verder in zit</h2>
+<p class="muted" style="font-size:28px; width:1500px; margin:-28px 0 44px;">Alles is zo gebouwd dat jij het later zelf kunt beheren.</p>
+<div class="cards">
+<div class="card rise d1"><h3>Werkt op elke telefoon</h3><p class="txt">Tekst, knoppen en menu passen zich vanzelf aan.</p></div>
+<div class="card rise d2"><h3>Kennismakingsformulier</h3><p class="txt">Berichten komen binnen op info@lauftraining.nl.</p></div>
+<div class="card rise d3"><h3>Goed vindbaar</h3><p class="txt">Elke pagina heeft een korte beschrijving voor Google.</p></div>
+<div class="card rise d4"><h3>Een eerste artikel</h3><p class="txt">“Teamcoaching of teambuilding: wat heeft je team nodig?”</p></div>
+<div class="card rise d5"><h3>Zelf aanpassen</h3><p class="txt">Tekst, foto’s, pagina’s en het menu, gewoon in WordPress.</p></div>
+<div class="card rise d6"><h3>Een handleiding</h3><p class="txt">In gewone taal, stap voor stap.</p></div>
+</div>
+</section>
+<section id="nodig" class="dark">
+<p class="eyebrow">Hoe verder</p>
+<h2>Wat ik nog van je nodig heb</h2>
+<div style="display:flex; gap:80px; align-items:flex-start;">
+<ul class="dots" style="width:900px; gap:20px;">
+<li class="rise d1">Je nieuwe foto’s, ook van jou in gesprek of in actie.</li>
+<li class="rise d2">Je KvK-nummer.</li>
+<li class="rise d3">Je akkoord op het artikel: het staat op jouw naam.</li>
+<li class="rise d4">Mogen we bij reacties een sector noemen in plaats van de organisatie?</li>
+<li class="rise d5">Klopt “OCW” (Onderwijs, Cultuur en Wetenschap) bij je klanten?</li>
+<li class="rise d6">Welke opleidingen, en in welk jaar, voor de pagina Over mij?</li>
+</ul>
+<div style="width:684px; display:flex; flex-direction:column; gap:28px;">
+<div class="card rise d3" style="padding:36px 40px;">
+<h3>Daarna</h3>
+<p class="txt">1. Jouw feedback verwerken<br>2. De nieuwe foto’s erin<br>3. Verhuizen naar One.com<br>4. Live</p>
+</div>
+<div class="rise d5" style="background:#f2c14e; color:#1b1a17; border-radius:28px; padding:32px 40px; box-sizing:border-box;">
+<p style="font-size:26px; line-height:1.4;"><b>Belangrijk:</b> zeg One.com nog niet op. Daar staan je huidige site en je mail.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="demo" class="dark" style="display:flex; flex-direction:column; justify-content:center;">
+<div style="position:absolute; left:900px; top:-300px; width:1200px; height:1200px; border-radius:50%; background:radial-gradient(circle, rgba(242,193,78,.22), rgba(242,193,78,0) 62%);" data-alt="decorative"></div>
+<p class="eyebrow rise">Kijk zelf rond</p>
+<h1 class="rise d1" style="width:1150px;">De demo staat <span class="serif">online</span></h1>
+<p class="rise d2" style="font-size:44px; font-weight:600; margin-top:48px;"><a href="https://mikebg95.github.io/lauf-demo/" style="color:#faf7f0;">mikebg95.github.io/lauf-demo</a></p>
+<p class="muted rise d3" style="margin-top:28px; width:1100px;">Klik op de link en kijk rustig rond. Dit is een voorbeeld: het formulier verstuurt hier nog niets, en de foto’s zijn nog de oude.</p>
+<p class="muted rise d3" style="margin-top:20px; width:1100px;">Wat je opvalt, hoor ik graag.</p>
+<img class="tile t-sand rise d4" src="img/contact.svg" alt="Poppetje: zwaait met een LAUF-bordje" style="position:absolute; left:1392px; top:440px; width:400px; height:400px;">
+</section>
+</div><div id="nav"><button id="prev" aria-label="Vorige">&#8592;</button><span id="count"></span><button id="next" aria-label="Volgende">&#8594;</button></div>
+<script>
+var s=[].slice.call(document.querySelectorAll('#stage>section')),i=0,st=document.getElementById('stage');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+') translate(-50%,-50%)';}
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,j){e.classList.toggle('on',j===i)});document.getElementById('count').textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=function(){go(i-1)};document.getElementById('next').onclick=function(){go(i+1)};
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(i-1)}});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX});addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
+addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>
