@@ -181,7 +181,6 @@ p.has-text-align-left[style*="writing-mode:vertical-lr"] {
 }
 /*# sourceURL=/lauf-demo/wp-includes/blocks/navigation-link/style.css */
 </style>
-<link rel='stylesheet' id='wp-block-navigation-css' href='/lauf-demo/wp-includes/blocks/navigation/style.css?ver=7.2' media='all' />
 <style id="wp-block-button-inline-css">
 .wp-block-button__link {
   cursor: pointer;
@@ -343,6 +342,7 @@ p.has-text-align-left[style*="writing-mode:vertical-lr"] {
 }
 /*# sourceURL=/lauf-demo/wp-includes/blocks/buttons/style.css */
 </style>
+<link rel='stylesheet' id='wp-block-navigation-css' href='/lauf-demo/wp-includes/blocks/navigation/style.css?ver=7.2' media='all' />
 <style id="wp-block-group-inline-css">
 .wp-block-group {
   box-sizing: border-box;
@@ -1505,10 +1505,12 @@ html :where(.is-position-sticky) {
 /*# sourceURL=global-styles-inline-css */
 </style>
 <style id="block-style-variation-styles-inline-css">
+:root :where(.wp-block-button.is-style-outline--1 .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}
 :root :where(.wp-block-button.is-style-outline--2 .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}
-:root :where(.wp-block-button.is-style-outline--3 .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}
 :root :where(.wp-block-button.is-style-outline--4 .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}
 :root :where(.wp-block-button.is-style-outline--5 .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}
+:root :where(.wp-block-button.is-style-outline--6 .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}
+:root :where(.wp-block-button.is-style-outline--7 .wp-block-button__link){background: transparent none;border-color: currentColor;border-width: 2px;border-style: solid;color: currentColor;padding-top: 0.667em;padding-right: 1.33em;padding-bottom: 0.667em;padding-left: 1.33em;}
 /*# sourceURL=block-style-variation-styles-inline-css */
 </style>
 <style id="wp-emoji-styles-inline-css">
@@ -1590,7 +1592,7 @@ html :where(.is-position-sticky) {
 
 /*# sourceURL=/wp-includes/css/wp-block-template-skip-link.css */
 </style>
-<link rel='stylesheet' id='lauf-css' href='/lauf-demo/wp-content/themes/lauf/assets/css/lauf.css?ver=1797579318' media='all' />
+<link rel='stylesheet' id='lauf-css' href='/lauf-demo/wp-content/themes/lauf/assets/css/lauf.css?ver=1797580519' media='all' />
 <meta name="generator" content="WordPress 7.2" />
 <link rel="canonical" href="/lauf-demo/trainingen/" />
 <script id="wp-importmap" type="importmap">
@@ -1623,7 +1625,7 @@ html :where(.is-position-sticky) {
 				data-wp-on--click="actions.openMenuOnClick"
 				data-wp-on--keydown="actions.handleMenuKeydown"
 			><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v1.5H4z"></path><path d="M4 15h16v1.5H4z"></path></svg></button>
-				<div class="wp-block-navigation__responsive-container has-text-color has-paper-color has-background has-stage-background-color"  id="modal-1" 
+				<div class="wp-block-navigation__responsive-container has-text-color has-paper-color has-background has-stage-background-color"  id="modal-3" 
 				data-wp-class--has-modal-open="state.isMenuOpen"
 				data-wp-class--is-menu-open="state.isMenuOpen"
 				data-wp-watch="callbacks.initMenu"
@@ -1642,8 +1644,16 @@ html :where(.is-position-sticky) {
 			><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"></path></svg></button>
 							<div class="wp-block-navigation__responsive-container-content" 
 				data-wp-watch="callbacks.focusFirstElement"
-			 id="modal-1-content">
+			 id="modal-3-content">
 								<ul class="wp-block-navigation__container is-responsive items-justified-right lauf-nav wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/lauf-demo/teamcoaching/"><span class="wp-block-navigation-item__label">Teamcoaching</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/lauf-demo/trainingen/"><span class="wp-block-navigation-item__label">Trainingen</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/lauf-demo/coaching/"><span class="wp-block-navigation-item__label">Coaching</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/lauf-demo/over-machteld/"><span class="wp-block-navigation-item__label">Over mij</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="/lauf-demo/ervaringen/"><span class="wp-block-navigation-item__label">Ervaringen</span></a></li></ul>
+<div class="wp-block-buttons lauf-menu-extra is-layout-flex wp-block-buttons-is-layout-flex">
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/contact/">Plan een kennismaking</a></div>
+
+
+
+<div class="wp-block-button is-style-outline is-style-outline--1"><a class="wp-block-button__link wp-element-button" href="tel:+31621857860">Bel 06 21 85 78 60</a></div>
+</div>
+
 								
 							</div>
 						</div>
@@ -1676,13 +1686,13 @@ html :where(.is-position-sticky) {
 
 
 <div class="wp-block-buttons lauf-jump is-layout-flex wp-block-buttons-is-layout-flex">
-<div class="wp-block-button is-style-outline is-style-outline--2"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/trainingen/leiderschap/">Leiderschap</a></div>
+<div class="wp-block-button is-style-outline is-style-outline--4"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/trainingen/leiderschap/">Leiderschap</a></div>
 
-<div class="wp-block-button is-style-outline is-style-outline--3"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/trainingen/communicatie/">Communicatie</a></div>
+<div class="wp-block-button is-style-outline is-style-outline--5"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/trainingen/communicatie/">Communicatie</a></div>
 
-<div class="wp-block-button is-style-outline is-style-outline--4"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/trainingen/samenwerking/">Samenwerking</a></div>
+<div class="wp-block-button is-style-outline is-style-outline--6"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/trainingen/samenwerking/">Samenwerking</a></div>
 
-<div class="wp-block-button is-style-outline is-style-outline--5"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/trainingen/persoonlijke-ontwikkeling/">Persoonlijke ontwikkeling</a></div>
+<div class="wp-block-button is-style-outline is-style-outline--7"><a class="wp-block-button__link wp-element-button" href="/lauf-demo/trainingen/persoonlijke-ontwikkeling/">Persoonlijke ontwikkeling</a></div>
 </div>
 </div>
 </div>

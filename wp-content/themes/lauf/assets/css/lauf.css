@@ -40,14 +40,83 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 .lauf-nav a { text-decoration: none; color: #ddd5c7; }
 .lauf-nav a:hover, .lauf-nav .current-menu-item a { color: var(--spot); }
 .lauf-header__cta .wp-block-button__link { padding: 11px 20px; font-size: 15px; }
-.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open { background: var(--stage) !important; color: var(--paper) !important; padding: 28px 28px 40px; }
-.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content { padding-top: 64px; align-items: flex-start; }
-.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 22px; align-items: flex-start; }
-.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open a { color: var(--paper) !important; font: 700 30px/1.15 var(--head); letter-spacing: -.01em; }
-.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open a:hover { color: var(--spot) !important; }
-.lauf-header .lauf-nav .wp-block-navigation__responsive-container-close { color: var(--paper); }
-.lauf-header .lauf-nav .wp-block-navigation__responsive-container-open { color: var(--paper); }
 @media (max-width: 600px) { .lauf-logo span { display: none; } }
+
+/* ---------- Mobiel menu (onder 600px): donker podium, opent als spotlicht vanuit de menuknop ---------- */
+.lauf-header .lauf-nav .wp-block-navigation__responsive-container-open { color: var(--paper); }
+.lauf-nav .lauf-menu-extra, .lauf-nav li:has(> .lauf-menu-extra) { display: none; }
+@media (max-width: 599.98px) {
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container {
+		display: flex !important; flex-direction: column; position: fixed; inset: 0; z-index: 100000;
+		background-color: var(--stage) !important; color: var(--paper) !important;
+		background-image: radial-gradient(circle at 88% 6%, rgba(242,193,78,.22), transparent 55%) !important;
+		padding: 22px 24px 28px !important; overflow-y: auto;
+		visibility: hidden; clip-path: circle(0px at calc(100% - 46px) 42px);
+		transition: clip-path .5s cubic-bezier(.7,0,.25,1), visibility 0s .5s;
+		animation: none !important;
+	}
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open {
+		visibility: visible; clip-path: circle(160% at calc(100% - 46px) 42px);
+		transition: clip-path .6s cubic-bezier(.7,0,.25,1), visibility 0s;
+	}
+	/* naam bovenaan */
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-dialog { position: relative; display: flex; flex-direction: column; flex: 1; }
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-dialog::before {
+		content: "LAUF"; display: block; font: 800 22px/40px var(--head); letter-spacing: .06em; color: var(--paper);
+	}
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-dialog::after {
+		content: "Machteld Wentzel"; position: absolute; left: 76px; top: 0; font: 400 14px/40px var(--wp--preset--font-family--body); color: #a9a091;
+	}
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container-close {
+		top: 0; right: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+		color: var(--paper); background: rgba(255,255,255,.08); transition: background .2s, transform .3s;
+	}
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container-close:hover { background: rgba(255,255,255,.16); transform: rotate(90deg); }
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container-content { padding-top: 36px !important; flex: 1; align-items: stretch !important; }
+	.lauf-header .lauf-nav .wp-block-navigation__container { gap: 0 !important; align-items: stretch !important; width: 100%; counter-reset: lauf-menu; }
+	/* de links */
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .wp-block-navigation-item:not(:has(> .lauf-menu-extra)) { border-bottom: 1px solid rgba(255,255,255,.1); width: 100%; }
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .wp-block-navigation-item__content {
+		display: flex !important; align-items: baseline; gap: 14px; width: 100%; padding: 15px 0 !important;
+		color: var(--paper) !important; font: 700 28px/1.1 var(--head); letter-spacing: -.01em; transition: color .2s, padding .25s;
+	}
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .wp-block-navigation-item__content::before {
+		counter-increment: lauf-menu; content: "0" counter(lauf-menu);
+		font: italic 400 17px/1 var(--serif); color: var(--mustard); min-width: 22px;
+	}
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .wp-block-navigation-item__content:hover,
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .current-menu-item > .wp-block-navigation-item__content { color: var(--spot) !important; padding-left: 6px !important; }
+	/* knoppen onderaan */
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container li:has(> .lauf-menu-extra),
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .lauf-menu-extra { display: flex; width: 100%; }
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .lauf-menu-extra { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 28px; padding-right: 118px; }
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .lauf-menu-extra .wp-block-button__link { width: 100%; text-align: center; font-size: 15px; padding: 13px 18px; }
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .lauf-menu-extra .is-style-outline .wp-block-button__link { color: var(--paper) !important; border-color: rgba(255,255,255,.35); background: transparent; }
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container .lauf-menu-extra .wp-block-button:not(.is-style-outline) .wp-block-button__link { color: var(--ink) !important; background: var(--spot); }
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container :focus-visible { outline: 2px solid var(--spot) !important; outline-offset: 4px; border-radius: 8px; }
+	/* zwaaiend poppetje rechtsonder */
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container::after {
+		content: ""; position: absolute; right: 24px; bottom: 28px; width: 104px; height: 104px; border-radius: 18px;
+		background: #f6e2ad url(../img/poppetjes/contact.svg) center / contain no-repeat;
+	}
+	/* binnenkomen: één voor één */
+	.lauf-header .lauf-nav .is-menu-open .wp-block-navigation-item,
+	.lauf-header .lauf-nav .is-menu-open .wp-block-navigation__responsive-dialog::before,
+	.lauf-header .lauf-nav .is-menu-open.wp-block-navigation__responsive-container::after { animation: lauf-menu-in .5s cubic-bezier(.2,.7,.2,1) both; }
+	.lauf-header .lauf-nav .is-menu-open .wp-block-navigation__responsive-dialog::before { animation-delay: .12s; }
+	.lauf-header .lauf-nav .is-menu-open .wp-block-navigation-item:nth-child(1) { animation-delay: .18s; }
+	.lauf-header .lauf-nav .is-menu-open .wp-block-navigation-item:nth-child(2) { animation-delay: .23s; }
+	.lauf-header .lauf-nav .is-menu-open .wp-block-navigation-item:nth-child(3) { animation-delay: .28s; }
+	.lauf-header .lauf-nav .is-menu-open .wp-block-navigation-item:nth-child(4) { animation-delay: .33s; }
+	.lauf-header .lauf-nav .is-menu-open .wp-block-navigation-item:nth-child(5) { animation-delay: .38s; }
+	.lauf-header .lauf-nav .is-menu-open .lauf-menu-extra { animation: lauf-menu-in .5s cubic-bezier(.2,.7,.2,1) .45s both; }
+	.lauf-header .lauf-nav .is-menu-open.wp-block-navigation__responsive-container::after { animation-delay: .5s; }
+}
+@keyframes lauf-menu-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 599.98px) and (prefers-reduced-motion: reduce) {
+	.lauf-header .lauf-nav .wp-block-navigation__responsive-container { clip-path: none; transition: none; }
+	.lauf-header .lauf-nav .is-menu-open * , .lauf-header .lauf-nav .is-menu-open::after { animation: none !important; }
+}
 
 /* ---------- Hero (donker podium met spotlicht) ---------- */
 .lauf-hero { background: var(--stage); color: #f4efe6; position: relative; overflow: hidden; padding-top: 56px; }
@@ -295,3 +364,10 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 .lauf-pop a:hover { transform: translateY(-3px); }
 .lauf-pop a:focus-visible { outline: 3px solid var(--wp--preset--color--petrol); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .lauf-pop img { animation: none; } .lauf-pop a:hover { transform: none; } }
+
+/* Poppetje en tekst horen bij elkaar: hover op het een laat ook het ander oplichten */
+.lauf-strip__item:hover .lauf-pop a { transform: translateY(-3px); }
+.lauf-strip__item:hover p a { text-decoration: underline; text-underline-offset: 3px; }
+.wp-block-column:has(> .lauf-pop a:hover) h3 a,
+.wp-block-column:has(h3 a:hover) h3 a { text-decoration: underline; text-underline-offset: 4px; }
+.wp-block-column:has(h3 a:hover) > .lauf-pop a { transform: translateY(-3px); }
