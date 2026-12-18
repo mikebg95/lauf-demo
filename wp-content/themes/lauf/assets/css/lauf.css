@@ -364,3 +364,8 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 .wp-block-column:has(> .lauf-pop a:hover) h3 a,
 .wp-block-column:has(h3 a:hover) h3 a { text-decoration: underline; text-underline-offset: 4px; }
 .wp-block-column:has(h3 a:hover) > .lauf-pop a { transform: translateY(-3px); }
+
+/* Gele balk: het hele blokje (poppetje + tekst) is één klikvlak.
+   De tekstlink wordt over het hele blokje uitgerekt; het poppetje linkt naar dezelfde pagina. */
+.lauf-strip__item { position: relative; cursor: pointer; }
+.lauf-strip__item p a::after { content: ""; position: absolute; inset: -6px -8px; border-radius: 16px; }
