@@ -40,8 +40,13 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 .lauf-nav a { text-decoration: none; color: #ddd5c7; }
 .lauf-nav a:hover, .lauf-nav .current-menu-item a { color: var(--spot); }
 .lauf-header__cta .wp-block-button__link { padding: 11px 20px; font-size: 15px; }
-.lauf-nav .wp-block-navigation__responsive-container.is-menu-open { background: var(--stage); color: #fff; padding: 32px; }
-.lauf-nav .wp-block-navigation__responsive-container.is-menu-open a { color: #fff; font-size: 22px; }
+.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open { background: var(--stage) !important; color: var(--paper) !important; padding: 28px 28px 40px; }
+.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content { padding-top: 64px; align-items: flex-start; }
+.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { gap: 22px; align-items: flex-start; }
+.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open a { color: var(--paper) !important; font: 700 30px/1.15 var(--head); letter-spacing: -.01em; }
+.lauf-header .lauf-nav .wp-block-navigation__responsive-container.is-menu-open a:hover { color: var(--spot) !important; }
+.lauf-header .lauf-nav .wp-block-navigation__responsive-container-close { color: var(--paper); }
+.lauf-header .lauf-nav .wp-block-navigation__responsive-container-open { color: var(--paper); }
 @media (max-width: 600px) { .lauf-logo span { display: none; } }
 
 /* ---------- Hero (donker podium met spotlicht) ---------- */
@@ -280,3 +285,13 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 	.lauf-strip .lauf-pop img { border-radius: 10px; }
 	.lauf-strip .lauf-strip__item p { font-size: 14px; }
 }
+
+/* Poppetjes: altijd laten bewegen. Chrome tekent een bewegende SVG-afbeelding soms pas
+   opnieuw als er iets anders op de pagina verandert (bijvoorbeeld bij hoveren).
+   Deze onzichtbare mini-animatie laat Chrome het poppetje steeds opnieuw tekenen. */
+.lauf-pop img { animation: lauf-keepalive 1s linear infinite; }
+@keyframes lauf-keepalive { from { opacity: .999; } to { opacity: 1; } }
+.lauf-pop a { display: block; border-radius: 22px; transition: transform .2s; }
+.lauf-pop a:hover { transform: translateY(-3px); }
+.lauf-pop a:focus-visible { outline: 3px solid var(--wp--preset--color--petrol); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .lauf-pop img { animation: none; } .lauf-pop a:hover { transform: none; } }
