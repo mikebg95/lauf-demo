@@ -387,3 +387,10 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
    De tekstlink wordt over het hele blokje uitgerekt; het poppetje linkt naar dezelfde pagina. */
 .lauf-strip__item { position: relative; cursor: pointer; }
 .lauf-strip__item p a::after { content: ""; position: absolute; inset: -6px -8px; border-radius: 16px; }
+
+/* Visieblok op home: brug-poppetje */
+.lauf-visie { align-items: center !important; }
+.lauf-stage .lauf-pop.is-visie img { aspect-ratio: 1; object-fit: contain; box-shadow: 0 0 0 1px rgba(242,193,78,.22), 0 40px 90px -30px rgba(242,193,78,.35); border-radius: 28px; }
+.lauf-pop.is-visie { max-width: 400px; margin-left: auto !important; }
+.lauf-stage p.lauf-visie__punch { font-family: var(--wp--preset--font-family--serif, "Fraunces", Georgia, serif); font-style: italic; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); line-height: 1.3; color: var(--spot); margin-top: 1.5rem; }
+@media (max-width: 781px) { .lauf-pop.is-visie { max-width: 300px; margin: 8px auto 0 !important; } }
