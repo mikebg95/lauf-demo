@@ -398,3 +398,12 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 .lauf-stage .lauf-more a:hover { color: var(--spot); }
 #hoe-ik-werk { scroll-margin-top: 24px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Ervaringen: praktijkvoorbeelden als tegels (21-12-2026) */
+.lauf-cases { flex-wrap: wrap !important; gap: 18px !important; margin-top: 28px; }
+.lauf-cases > .wp-block-column { flex-basis: calc(33.333% - 12px) !important; flex-grow: 0; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 22px 24px 24px; }
+.lauf-cases .lauf-case__org { margin: 0 0 14px; min-height: 30px; display: flex; align-items: center; font: 600 12px/1.3 var(--wp--preset--font-family--inter, Inter, sans-serif); letter-spacing: .1em; text-transform: uppercase; color: #b9b2a5; }
+.lauf-cases .lauf-case__org img { max-height: 30px; width: auto; max-width: 150px; filter: grayscale(1) brightness(1.6); opacity: .75; }
+.lauf-cases .lauf-case__txt { margin: 0; color: #ece6da; font-size: 18px; line-height: 1.45; }
+@media (max-width: 900px) { .lauf-cases > .wp-block-column { flex-basis: calc(50% - 9px) !important; } }
+@media (max-width: 600px) { .lauf-cases > .wp-block-column { flex-basis: 100% !important; } }
