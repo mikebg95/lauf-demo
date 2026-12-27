@@ -141,7 +141,7 @@ h1 em, h2 em, h3 em { font-family: var(--serif); font-weight: 400; font-style: i
 .lauf-spot img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 20%; border-radius: 220px 220px 0 0; display: block; }
 .lauf-spot::after { content: ""; position: absolute; inset: 0; border-radius: 220px 220px 0 0; box-shadow: inset 0 -120px 120px -60px rgba(23,20,31,.65); pointer-events: none; }
 .lauf-hero.is-compact { padding-bottom: 80px; }
-.lauf-hero.is-compact h1 { font-size: clamp(40px, 5.4vw, 72px); max-width: 15ch; }
+.lauf-hero.is-compact h1 { font-size: clamp(34px, 4vw, 52px); max-width: 18ch; }
 .lauf-hero.is-compact .lauf-lead { max-width: 680px; }
 .lauf-hero__inner > * + * { margin-top: 20px; }
 .lauf-lead { font-size: var(--wp--preset--font-size--large); line-height: 1.55; }
